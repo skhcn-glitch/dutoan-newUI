@@ -28,7 +28,7 @@
         td input[type="number"] { width: 70px; padding: 8px; text-align: right; border: 1px solid #d1d1d6; border-radius: 6px; font-size: 13px; transition: 0.2s;}
         td select { width: 95%; padding: 8px; border: 1px solid #d1d1d6; border-radius: 6px; font-size: 13px; cursor: pointer; transition: 0.2s;}
         td input:focus, td select:focus { outline: none; border-color: #007aff; box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2); }
-        .hs-input, .people-input, .month-input { width: 60px !important; text-align: center !important;}
+        .hs-input, .people-input, .days-input, .month-input { width: 60px !important; text-align: center !important;}
         .money-input { width: 90px !important; text-align: right !important; font-weight: 600; color: #1d1d1f;}
         
         /* HIỆU ỨNG KHÓA CỨNG (READONLY) */
@@ -51,8 +51,8 @@
         .total-row { background-color: #f5f5f7; font-weight: 600; color: #1d1d1f; font-size: 14px; }
         .summary-total { background-color: #f5f5f7; font-weight: 600; color: #1d1d1f; font-size: 14px; }
         
-        /* Nút bấm Apple Style */
-        .btn-add-main { background-color: #007aff; color: white; padding: 10px 15px; font-size: 13px; margin-top: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: 0.2s;}
+        /* CHỈ SỬA Ở ĐÂY: Xóa margin-top, đổi thành margin-left để nút không bị rớt dòng */
+        .btn-add-main { background-color: #007aff; color: white; padding: 8px 12px; font-size: 13px; margin-left: 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: 0.2s;}
         .btn-add-main:hover { background-color: #005bb5; }
         .btn-add-sub { background-color: #007aff; color: white; margin-left: 10px; font-size: 12px; padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s;}
         .btn-add-sub:hover { background-color: #005bb5; }
@@ -64,7 +64,7 @@
 
 <div class="container">
     <h2>DỰ TOÁN CHI TIẾT THÙ LAO THAM GIA THỰC HIỆN ĐỀ TÀI</h2>
-    <p style="text-align: center; color: #7f8c8d; font-style: italic;">Các ô màu xám là định mức chuẩn của Nhà nước, không thể chỉnh sửa.</p>
+    <p style="text-align: center; color: #7f8c8d; font-style: italic;">Các ô màu xám là định mức chuẩn của Nhà nước hoặc ô tự tính, không thể chỉnh sửa.</p>
     
     <table>
         <thead>
@@ -74,6 +74,7 @@
                 <th rowspan="3" width="5%" class="th-level-1">Hệ số LĐKH</th>
                 <th rowspan="3" width="5%" class="th-level-1">Số người</th>
                 <th rowspan="3" width="7%" class="th-level-1">ĐMCN (VNĐ/Tháng)</th>
+                <th rowspan="3" width="5%" class="th-level-1" style="color:#007aff;">Số ngày thực hiện</th>
                 <th rowspan="3" width="5%" class="th-level-1">Số tháng</th>
                 <th rowspan="3" width="8%" class="th-level-1">Tổng thù lao (VNĐ)</th>
                 <th colspan="8" class="th-level-1">Nguồn vốn (VNĐ)</th>
@@ -98,7 +99,7 @@
             <tr class="row-group">
                 <td>I</td>
                 <td style="text-align: left;">Xây dựng thuyết minh đề tài</td>
-                <td colspan="5" class="note-cell">Nội dung công việc này chủ nhiệm và thư ký khoa học của đề tài thực hiện, đã được tính trong thù lao của CN và TKKH, không tính thù lao riêng</td>
+                <td colspan="6" class="note-cell">Nội dung công việc này chủ nhiệm và thư ký khoa học của đề tài thực hiện, đã được tính trong thù lao của CN và TKKH, không tính thù lao riêng</td>
                 <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
             <tr class="row-person calc-row is-management" data-role="cn">
@@ -107,6 +108,7 @@
                 <td><input type="text" class="hs-input locked-input" value="0.8" readonly></td>
                 <td><input type="text" class="people-input locked-input" value="1" readonly></td>
                 <td><input type="text" class="dmcn-input money-input locked-input" value="32.000.000" readonly></td>
+                <td><input type="number" class="days-input locked-input" value="" placeholder="-" readonly></td>
                 <td><input type="number" class="month-input" value="" placeholder="Nhập..." min="0" step="0.1"></td>
                 <td class="col-thanh-tien row-tt" title="Đã nhân 20%">0 đ</td>
                 <td class="col-tong-nsnn row-nsnn-tot">0 đ</td>
@@ -125,6 +127,7 @@
                 <td><input type="text" class="hs-input locked-input" value="0.24" readonly></td>
                 <td><input type="text" class="people-input locked-input" value="1" readonly></td>
                 <td><input type="text" class="dmcn-input money-input locked-input" value="32.000.000" readonly></td>
+                <td><input type="number" class="days-input locked-input" value="" placeholder="-" readonly></td>
                 <td><input type="number" class="month-input" value="" placeholder="Nhập..." min="0" step="0.1"></td>
                 <td class="col-thanh-tien row-tt" title="Đã nhân 20%">0 đ</td>
                 <td class="col-tong-nsnn row-nsnn-tot">0 đ</td>
@@ -140,28 +143,29 @@
 
             <tr class="row-group" id="group_II">
                 <td>II</td>
-                <td style="text-align: left;">
+                <td style="text-align: left; white-space: nowrap;">
                     Nội dung nghiên cứu
-                    <button class="btn-add-sub" onclick="addMainTask()">+ Thêm Nội dung chính</button>
+                    <button class="btn-add-main" onclick="addMainTask()">+ Thêm Nội dung chính</button>
                 </td>
-                <td></td><td></td><td></td><td></td>
+                <td></td><td></td><td></td><td></td><td></td>
                 <td class="col-thanh-tien sum-tt-II">0 đ</td>
                 <td class="col-tong-nsnn sum-nsnn-II">0 đ</td><td></td><td></td><td></td>
                 <td class="col-tong-ngoai sum-ngoai-II">0 đ</td><td></td><td></td><td></td>
                 <td></td>
             </tr>
+
             <tr class="row-group" id="group_III">
                 <td>III</td>
                 <td style="text-align: left;">Xây dựng báo cáo tổng kết</td>
-                <td colspan="5" class="note-cell">Nội dung công việc này chủ nhiệm và thư ký khoa học của đề tài thực hiện, đã được tính trong thù lao của CN và TKKH, không tính thù lao riêng</td>
+                <td colspan="6" class="note-cell">Nội dung công việc này chủ nhiệm và thư ký khoa học của đề tài thực hiện, đã được tính trong thù lao của CN và TKKH, không tính thù lao riêng</td>
                 <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
             </tr>
 
         </tbody>
         <tfoot>
             <tr class="total-row">
-                <td colspan="6" style="text-align: right;">TỔNG CỘNG BẢNG 1:</td>
-                <td id="grandTotal" style="color: #ff9f43; text-align: right;">0 đ</td>
+                <td colspan="7" style="text-align: right;">TỔNG CỘNG BẢNG 1:</td>
+                <td id="grandTotal" style="color: #ff3b30; text-align: right;">0 đ</td>
                 <td id="grandNsnn" class="col-tong-nsnn" style="text-align: right;">0 đ</td>
                 <td id="gN1" style="text-align: right;">0 đ</td><td id="gN2" style="text-align: right;">0 đ</td><td id="gN3" style="text-align: right;">0 đ</td>
                 <td id="grandNgoai" class="col-tong-ngoai" style="text-align: right;">0 đ</td>
@@ -185,15 +189,15 @@
         </thead>
         <tbody>
             <tr>
-                <td>1</td><td style="text-align: left; font-weight: bold;">Chủ nhiệm đề tài</td>
-                <td id="sum_month_cn" style="font-weight: bold;">0</td>
+                <td>1</td><td style="text-align: left; font-weight: 600;">Chủ nhiệm đề tài</td>
+                <td id="sum_month_cn" style="font-weight: 600;">0</td>
                 <td id="sum_tt_cn" class="col-thanh-tien">0 đ</td>
                 <td id="sum_nsnn_cn" class="col-tong-nsnn">0 đ</td>
                 <td id="sum_ngoai_cn" class="col-tong-ngoai">0 đ</td>
             </tr>
             <tr>
-                <td>2</td><td style="text-align: left; font-weight: bold;">Thư ký khoa học</td>
-                <td id="sum_month_tk" style="font-weight: bold;">0</td>
+                <td>2</td><td style="text-align: left; font-weight: 600;">Thư ký khoa học</td>
+                <td id="sum_month_tk" style="font-weight: 600;">0</td>
                 <td id="sum_tt_tk" class="col-thanh-tien">0 đ</td>
                 <td id="sum_nsnn_tk" class="col-tong-nsnn">0 đ</td>
                 <td id="sum_ngoai_tk" class="col-tong-ngoai">0 đ</td>
@@ -298,7 +302,7 @@
                 <input type="text" placeholder="Nhập tên Nội dung nghiên cứu chính..." style="width: 65%;">
                 <button class="btn-add-sub" onclick="addSubTask('${mainId}')">+ Thêm CV</button>
             </td>
-            <td></td><td></td><td></td><td></td>
+            <td></td><td></td><td></td><td></td><td></td>
             <td class="col-thanh-tien sum-tt-main" style="text-align:right;">0 đ</td>
             <td class="col-tong-nsnn sum-nsnn-main" style="text-align:right;">0 đ</td><td></td><td></td><td></td>
             <td class="col-tong-ngoai sum-ngoai-main" style="text-align:right;">0 đ</td><td></td><td></td><td></td>
@@ -326,10 +330,10 @@
             <td class="stt-sub"></td>
             <td style="text-align: left; padding-left: 20px;">
                 <input type="text" placeholder="Tên công việc cụ thể..." style="width: 65%;">
-                <button class="btn-add-sub" style="background-color:#1abc9c;" onclick="addPerson('${mainId}', '${subId}')">+ Người</button>
+                <button class="btn-add-sub" style="background-color:#34c759;" onclick="addPerson('${mainId}', '${subId}')">+ Người</button>
             </td>
-            <td></td><td></td><td></td><td></td>
-            <td class="col-thanh-tien sum-tt-sub" style="color:#e67e22; text-align:right;">0 đ</td>
+            <td></td><td></td><td></td><td></td><td></td>
+            <td class="col-thanh-tien sum-tt-sub" style="color:#ff9f0a; text-align:right;">0 đ</td>
             <td class="col-tong-nsnn sum-nsnn-sub" style="text-align:right;">0 đ</td><td></td><td></td><td></td>
             <td class="col-tong-ngoai sum-ngoai-sub" style="text-align:right;">0 đ</td><td></td><td></td><td></td>
             <td><button class="btn-del" onclick="deleteBlock('${subId}', 'sub')">Xóa</button></td>
@@ -363,7 +367,8 @@
             <td><input type="text" class="hs-input locked-input" value="0" readonly></td>
             <td><input type="number" class="people-input" value="" min="1"></td>
             <td><input type="text" class="dmcn-input money-input locked-input" value="32.000.000" readonly></td>
-            <td><input type="number" class="month-input" value="" min="0" step="0.1"></td>
+            <td><input type="number" class="days-input" value="" min="0" step="1" placeholder="Ngày..."></td>
+            <td><input type="number" class="month-input locked-input" value="" readonly placeholder="Tự tính"></td>
             <td class="col-thanh-tien row-tt" style="text-align:right;">0 đ</td>
             
             <td class="col-tong-nsnn row-nsnn-tot" style="text-align:right;">0 đ</td>
@@ -376,7 +381,7 @@
             <td><input type="text" class="o2 money-input" value="0" onkeyup="formatCurrency(this)"></td>
             <td><input type="text" class="o3 money-input" value="0" onkeyup="formatCurrency(this)"></td>
             
-            <td><button class="btn-del" style="background-color:#95a5a6;" onclick="deleteRow(this)">X</button></td>
+            <td><button class="btn-del" style="background-color:#86868b;" onclick="deleteRow(this)">Xóa</button></td>
         `;
         insertAfter.insertAdjacentElement('afterend', tr);
         calculateLabor();
@@ -410,11 +415,10 @@
         });
     }
 
-    // SIÊU HÀM TÍNH TOÁN (ĐÃ TÍCH HỢP BẢNG TỔNG HỢP)
+    // SIÊU HÀM TÍNH TOÁN
     function calculateLabor() {
         let G_tt = 0, G_nsnn = 0, G_n1 = 0, G_n2 = 0, G_n3 = 0, G_ngoai = 0, G_o1 = 0, G_o2 = 0, G_o3 = 0;
 
-        // Biến lưu trữ dữ liệu cho Bảng Tổng hợp
         let sumData = {
             'cn': { month: 0, tt: 0, nsnn: 0, ngoai: 0 },
             'tk': { month: 0, tt: 0, nsnn: 0, ngoai: 0 },
@@ -427,19 +431,29 @@
             const hs = parseFloat(row.querySelector('.hs-input').value) || 0;
             const people = parseFloat(row.querySelector('.people-input').value) || 0;
             const dm = parseVND(row.querySelector('.dmcn-input').value); 
-            const th = parseFloat(row.querySelector('.month-input').value) || 0;
             
+            let th = 0;
             let tt = 0;
             let roleId = '';
             
             // XỬ LÝ NHÁNH & GÁN CHỨC DANH
             if(row.classList.contains('is-management')) {
+                // Nhóm I: Vẫn giữ quyền nhập số tháng bình thường
+                th = parseFloat(row.querySelector('.month-input').value) || 0;
                 tt = hs * people * dm * th * 0.2; // Nhân 20% tiền
                 roleId = row.getAttribute('data-role'); // Lấy 'cn' hoặc 'tk'
             } else {
+                // Nhóm II: Tính số tháng dựa trên Số ngày / 22
+                const daysInput = row.querySelector('.days-input');
+                const days = daysInput ? (parseFloat(daysInput.value) || 0) : 0;
+                th = days / 22;
+                
+                // Hiển thị ra ô Số tháng
+                row.querySelector('.month-input').value = th > 0 ? Number(th.toFixed(2)) : "";
+                
                 tt = hs * dm * th; // Bỏ qua số người
                 const selectElem = row.querySelector('.role-select');
-                if(selectElem) roleId = selectElem.value; // Lấy 'tvc', 'tv', 'ktv'
+                if(selectElem) roleId = selectElem.value; 
             }
             
             row.querySelector('.row-tt').innerText = Math.round(tt).toLocaleString('vi-VN') + " đ";
@@ -461,7 +475,7 @@
                 row.querySelector('.row-tt').style.color = "red";
                 row.querySelector('.row-tt').title = "Lỗi: Chia tiền phân bổ các năm chưa khớp với Tổng thù lao!";
             } else {
-                row.querySelector('.row-tt').style.color = "#c0392b";
+                row.querySelector('.row-tt').style.color = "#ff3b30";
                 row.querySelector('.row-tt').title = row.classList.contains('is-management') ? "Đã nhân 20%" : "";
             }
 
@@ -483,7 +497,6 @@
             }
         });
 
-        // BƠM DỮ LIỆU XUỐNG BẢNG TỔNG HỢP
         let total_month = 0, total_tt = 0, total_nsnn = 0, total_ngoai = 0;
         for (let r in sumData) {
             document.getElementById(`sum_month_${r}`).innerText = sumData[r].month.toLocaleString('vi-VN', {maximumFractionDigits: 2});
@@ -497,13 +510,11 @@
             total_ngoai += sumData[r].ngoai;
         }
 
-        // Dòng TỔNG CỘNG của Bảng Tổng hợp
         document.getElementById('sum_month_all').innerText = total_month.toLocaleString('vi-VN', {maximumFractionDigits: 2});
         document.getElementById('sum_tt_all').innerText = Math.round(total_tt).toLocaleString('vi-VN') + " đ";
         document.getElementById('sum_nsnn_all').innerText = Math.round(total_nsnn).toLocaleString('vi-VN') + " đ";
         document.getElementById('sum_ngoai_all').innerText = Math.round(total_ngoai).toLocaleString('vi-VN') + " đ";
 
-        // Tính toán các cấp Nội dung chính -> Nhóm II
         let II_tt = 0, II_nsnn = 0, II_ngoai = 0;
         document.querySelectorAll('.row-main-task').forEach(mainRow => {
             const mainId = mainRow.getAttribute('data-main-id');
@@ -546,7 +557,6 @@
 
         G_tt += II_tt; G_nsnn += II_nsnn; G_ngoai += II_ngoai;
 
-        // Dòng TỔNG CỘNG của Bảng Chi Tiết
         document.getElementById('grandTotal').innerText = Math.round(G_tt).toLocaleString('vi-VN') + " đ";
         document.getElementById('grandNsnn').innerText = Math.round(G_nsnn).toLocaleString('vi-VN') + " đ";
         document.getElementById('gN1').innerText = Math.round(G_n1).toLocaleString('vi-VN') + " đ";
